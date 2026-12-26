@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  -webkit-app-region: drag;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  overflow: hidden;
+
+}
+
+.window-container {
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    border-radius: 32px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    position: relative; 
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    border-radius: 32px;
+
+    background-image: url("assets/Marco_principal.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    padding: 1.2rem 3.5rem;
+    
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    padding: 0 0.2rem;
+
+    padding-left: 4rem;
+}
+
+.bunnies{
+    width: 60px;
+    height: auto;
+    object-fit: contain;
+    -webkit-app-region: no-drag;
+    mix-blend-mode: multiply;   
+}
+
+button,
+input,
+textarea,
+select {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+}
+
+.title {
+
+    display: flex;
+    width: 190px;
+    aspect-ratio: 190/32;
+    padding: 0.4rem 0.8rem;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 3rem;
+
+    border: 2px solid #C7FBDD;
+    /*background: rgba(210, 164, 255, 0.40);*/
+    background: rgb(224 254 237);
+
+    /*color: var(--white, #FFF); */
+    color: var(--white, #F2789F);
+
+    /* text styling */
+    font-family: Pixeboy;
+    font-size: 1.4rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+}
+
+.content-body{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 65%;
+
+    margin-top: 0.5rem;
+    padding: 1rem 1.8rem;
+
+    background-image: url("assets/marco_interior.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#calendar { 
+    display: flex;
+    width: 40%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /*gap: 0.2rem;
+
+    margin-top: 0.5rem;
+
+    background-image: url("assets/marco_interior.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;*/
+    }
+
+#day {
+    color: #F6F9A9;
+    text-align: center;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: var(--mid-purple, #F2789F);
+    font-family: Pixeboy;
+    font-size: 5rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal; 
+    /*letter-spacing: 0.45rem;*/
+
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#month {
+
+    color: #F6F9A9;
+    text-align: center;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: #F2789F;
+    font-family: Pixeboy;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    width: 100%;
+
+}
+
+.events-container {
+    width: 58%;
+    height: 90%;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+    -webkit-app-region: no-drag;
+}
+
+#events {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+#events li {
+  font-family: Pixeboy;
+  font-size: 1.1rem;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid #F2789F;
+  border-radius: 12px;
+  padding: 0.3rem 0.6rem;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+#events li strong {
+  /*color: #8B5CF6; Un todo de violeta para resaltar la hora */
+  color: #bbffd7;
+  margin-right: 0.2rem;
+}
+
+#events p {
+  font-family: Pixeboy;
+  font-size: 1.1rem;
+  color: #000000;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* Estilo personalizado para la barra de scroll de los eventos */
+.events-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.events-container::-webkit-scrollbar-thumb {
+  background: #F2789F;
+  border-radius: 10px;
+}
+
+.events-container::-webkit-scrollbar-track {
+  background: transparent;
+}
